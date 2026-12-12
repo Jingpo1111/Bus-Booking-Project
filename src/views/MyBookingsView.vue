@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import UserMenu from '@/components/UserMenu.vue'
+import { useAuthStore } from '@/stores/authStore'
 import '@/assets/styles/my-bookings.css'
 
 type BookingStatus = 'Upcoming' | 'Completed' | 'Cancelled'
@@ -22,6 +24,7 @@ interface Booking {
 }
 
 const router = useRouter()
+const auth = useAuthStore()
 
 // Frontend prototype data.
 // Replace with your Pinia store and mock API later.
@@ -167,7 +170,7 @@ function downloadTicket(booking: Booking) {
 }
 
 function signOut() {
-  sessionStorage.removeItem('token')
+  auth.signOut()
   router.push('/login')
 }
 </script>
@@ -188,9 +191,7 @@ function signOut() {
       </nav>
 
       <div class="mb-account">
-        <span class="mb-avatar">JP</span>
-        <span>My Account</span>
-        <button type="button" @click="signOut">Sign Out</button>
+        <UserMenu prefix="mb" />
       </div>
     </header>
 
@@ -215,16 +216,19 @@ function signOut() {
         <!-- SIDEBAR -->
         <aside class="mb-sidebar">
           <div class="mb-profile">
-            <div class="mb-profile-avatar">JP</div>
-            <div>
-              <strong>My Account</strong>
-              <small>Passenger</small>
+            <div class="mb-profile-avatar">{{ auth.initials }}</div>
+            <div class="mb-profile-text">
+              <strong>{{ auth.displayName }}</strong>
+              <small>{{ auth.user?.email }}</small>
+              <span class="mb-role" :class="{ 'mb-role-admin': auth.isAdmin }">
+                {{ auth.roleLabel }}
+              </span>
             </div>
           </div>
 
           <div class="mb-sidebar-menu">
             <RouterLink to="/my-bookings" class="mb-menu-active"> ▣ My Bookings </RouterLink>
-            <RouterLink to="/login">♙ Account</RouterLink>
+            <RouterLink to="/account">♙ Account</RouterLink>
             <button type="button" @click="signOut">↪ Sign Out</button>
           </div>
         </aside>

@@ -41,7 +41,7 @@ async function handleRegister() {
 
   try {
     await register({
-      name: name.value.trim(),
+      username: name.value.trim(),
       email: email.value.trim(),
       password: password.value,
     })

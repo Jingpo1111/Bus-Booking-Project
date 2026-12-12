@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { trips as routes } from '@/services/tripService'
 import { useRoute, useRouter } from 'vue-router'
 import '@/assets/styles/routes.css'
+import UserMenu from '@/components/UserMenu.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -12,12 +13,8 @@ const cities = ['Phnom Penh', 'Siem Reap', 'Battambang', 'Sihanoukville', 'Kampo
 const origin = ref('')
 const destination = ref('')
 const travelDate = ref('')
-const selectedPrices = ref<string[]>([])
-const selectedCompanies = ref<string[]>([])
 const sortBy = ref('departure')
 const error = ref('')
-
-const companies = [...new Set(routes.map((r) => r.company))]
 
 function readQuery(value: unknown): string {
   return typeof value === 'string' ? value : ''
@@ -33,35 +30,13 @@ watch(
   { immediate: true },
 )
 
-function inPriceRange(price: number, range: string): boolean {
-  switch (range) {
-    case 'under10':
-      return price < 10
-    case '10to15':
-      return price >= 10 && price <= 15
-    case '15to20':
-      return price > 15 && price <= 20
-    case 'above20':
-      return price > 20
-    default:
-      return true
-  }
-}
-
 const filteredRoutes = computed(() => {
   const results = routes.filter((bus) => {
     const matchOrigin = !origin.value || bus.from === origin.value
 
     const matchDestination = !destination.value || bus.to === destination.value
 
-    const matchPrice =
-      selectedPrices.value.length === 0 ||
-      selectedPrices.value.some((range) => inPriceRange(bus.price, range))
-
-    const matchCompany =
-      selectedCompanies.value.length === 0 || selectedCompanies.value.includes(bus.company)
-
-    return matchOrigin && matchDestination && matchPrice && matchCompany
+    return matchOrigin && matchDestination
   })
 
   return [...results].sort((a, b) => {
@@ -113,8 +88,6 @@ function resetFilters() {
   origin.value = ''
   destination.value = ''
   travelDate.value = ''
-  selectedPrices.value = []
-  selectedCompanies.value = []
   error.value = ''
   router.push('/trips')
 }
@@ -136,8 +109,7 @@ function resetFilters() {
       </nav>
 
       <div class="routes-account">
-        <RouterLink to="/login" class="routes-signin"> Sign In </RouterLink>
-        <RouterLink to="/register" class="routes-signup"> Sign Up </RouterLink>
+        <UserMenu prefix="routes" />
       </div>
     </header>
 
@@ -196,47 +168,6 @@ function resetFilters() {
 
             <button type="submit" class="routes-search-btn">Search Routes</button>
           </form>
-
-          <div class="routes-filter-divider"></div>
-
-          <fieldset class="routes-filter-section">
-            <legend>Price Range</legend>
-
-            <label>
-              <input v-model="selectedPrices" type="checkbox" value="under10" />
-              Under $10
-            </label>
-
-            <label>
-              <input v-model="selectedPrices" type="checkbox" value="10to15" />
-              $10 – $15
-            </label>
-
-            <label>
-              <input v-model="selectedPrices" type="checkbox" value="15to20" />
-              $15 – $20
-            </label>
-
-            <label>
-              <input v-model="selectedPrices" type="checkbox" value="above20" />
-              Above $20
-            </label>
-          </fieldset>
-
-          <div class="routes-filter-divider"></div>
-
-          <fieldset class="routes-filter-section">
-            <legend>Bus Company</legend>
-
-            <label v-for="company in companies" :key="company">
-              <input v-model="selectedCompanies" type="checkbox" :value="company" />
-              {{ company }}
-            </label>
-          </fieldset>
-
-          <button type="button" class="routes-reset-btn" @click="resetFilters">
-            Reset Filters
-          </button>
         </aside>
 
         <!-- RESULTS -->
@@ -259,7 +190,7 @@ function resetFilters() {
           <div v-if="filteredRoutes.length === 0" class="routes-empty">
             <div class="routes-empty-icon">🚌</div>
             <h3>No routes found</h3>
-            <p>Try changing your departure, destination, or price filters.</p>
+            <p>Try changing your departure, destination, or date.</p>
             <button @click="resetFilters">Clear Filters</button>
           </div>
 

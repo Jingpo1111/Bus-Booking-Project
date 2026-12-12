@@ -1,61 +1,52 @@
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
+import { apiFetch } from './api'
 
-type UserRole = 'PASSENGER' | 'ADMIN'
-
-interface AuthResponse {
-  access_token: string
-  user: {
-    id: string
-    name: string
-    email: string
-    role: UserRole
-  }
+/** What POST /auth/login returns. */
+export interface LoginResponse {
+  accessToken: string
+  /** Seconds until the token expires. */
+  expiresIn: number
 }
 
-interface RegisterData {
-  name: string
+/** Matches RegisterDto on the backend. */
+export interface RegisterData {
+  username: string
   email: string
   password: string
 }
 
-async function request<T>(path: string, body: object): Promise<T> {
-  let response: Response
+export interface RegisterResponse {
+  id: number
+  email: string
+  createdAt: string
+}
 
-  try {
-    response = await fetch(`${API_URL}${path}`, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(body),
-    })
-  } catch {
-    throw new Error('Server unreachable, please retry')
-  }
+/** Role names from the backend Role table. */
+export type UserRole = 'ADMIN' | 'MEMBER'
 
-  const data = await response.json().catch(() => ({}))
-
-  if (!response.ok) {
-    const message = data.message
-    throw new Error(
-      Array.isArray(message)
-        ? message.join(', ')
-        : typeof message === 'string'
-          ? message
-          : 'Request failed',
-    )
-  }
-
-  return data as T
+/** What GET /auth/me returns (the backend AuthUser type). */
+export interface CurrentUser {
+  id: number
+  email: string
+  username: string | null
+  createdAt: string
+  role: { name: UserRole | string }
 }
 
 export function login(email: string, password: string) {
-  return request<AuthResponse>('/auth/login', {
-    email,
-    password,
+  return apiFetch<LoginResponse>('/auth/login', {
+    method: 'POST',
+    body: { email, password },
   })
 }
 
 export function register(data: RegisterData) {
-  return request<unknown>('/auth/register', data)
+  return apiFetch<RegisterResponse>('/auth/register', {
+    method: 'POST',
+    body: data,
+  })
+}
+
+/** The signed-in user, read from the saved token. */
+export function getMe() {
+  return apiFetch<CurrentUser>('/auth/me', { auth: true })
 }

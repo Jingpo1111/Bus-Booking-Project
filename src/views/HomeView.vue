@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import '@/assets/styles/home.css'
+import UserMenu from '@/components/UserMenu.vue'
 
 const router = useRouter()
 
@@ -93,8 +94,7 @@ function searchBus(from = origin.value, to = destination.value) {
       </nav>
 
       <div class="bus-account">
-        <RouterLink to="/login">Sign In</RouterLink>
-        <RouterLink to="/register" class="bus-signup"> Sign Up </RouterLink>
+        <UserMenu prefix="bus" />
       </div>
     </header>
 

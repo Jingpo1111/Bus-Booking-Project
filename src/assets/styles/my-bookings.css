@@ -176,6 +176,41 @@
   margin-top: 5px;
 }
 
+.mb-profile-avatar {
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #0754d6, #3b82f6);
+  color: #fff;
+}
+
+.mb-profile-text {
+  min-width: 0;
+}
+
+.mb-profile-text strong,
+.mb-profile-text small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mb-role {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e8f0ff;
+  color: #0754d6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.mb-role-admin {
+  background: #fff1e0;
+  color: #c25a00;
+}
+
 .mb-sidebar-menu {
   display: grid;
   gap: 10px;

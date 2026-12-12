@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar.vue'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useBookingStore, type Passenger } from '@/stores/bookingStore'
+import { useAuthStore } from '@/stores/authStore'
 import { storeToRefs } from 'pinia'
 import { getTrip } from '@/services/tripService'
 import '@/assets/styles/passenger-info.css'
@@ -12,6 +13,7 @@ const route = useRoute()
 const router = useRouter()
 
 const bookingStore = useBookingStore()
+const auth = useAuthStore()
 const { booking } = storeToRefs(bookingStore)
 const passengers = ref<Passenger[]>([])
 const contactEmail = ref('')
@@ -44,7 +46,8 @@ onMounted(() => {
     return
   }
   passengers.value = booking.value.seats.map((_, i) => booking.value?.passengersInfo[i] ?? { fullName: '', gender: '', phone: '' })
-  contactEmail.value = booking.value.contact.email
+  // Prefill with the signed-in account's email when the field is still empty.
+  contactEmail.value = booking.value.contact.email || auth.user?.email || ''
   contactPhone.value = booking.value.contact.phone
 })
 

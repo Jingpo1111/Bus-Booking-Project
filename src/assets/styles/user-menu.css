@@ -1,0 +1,212 @@
+/* ==============================
+   USER MENU (navbar, signed in)
+   Two-class selectors on purpose: they win over each page's
+   ".xxx-account a" / ".xxx-account button" rules.
+================================ */
+
+.um {
+  position: relative;
+}
+
+.um .um-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 12px 5px 5px;
+  border: 1px solid #dce4f0;
+  border-radius: 999px;
+  background: #fff;
+  color: #18233c;
+  font-size: 14px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.um .um-trigger:hover,
+.um .um-trigger[aria-expanded='true'] {
+  border-color: #0754d6;
+  box-shadow: 0 4px 14px rgba(7, 84, 214, 0.12);
+}
+
+.um .um-trigger:focus-visible {
+  outline: 2px solid #0754d6;
+  outline-offset: 2px;
+}
+
+.um .um-avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0754d6, #3b82f6);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.um .um-avatar-lg {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+
+.um .um-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+}
+
+.um .um-hello {
+  color: #69758a;
+  font-size: 11px;
+}
+
+.um .um-name {
+  max-width: 130px;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.um .um-chevron {
+  color: #69758a;
+  font-size: 12px;
+  transition: transform 0.15s;
+}
+
+.um .um-chevron-open {
+  transform: rotate(180deg);
+}
+
+/* DROPDOWN */
+.um .um-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 50;
+  width: 270px;
+  padding: 8px;
+  border: 1px solid #dce4f0;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(16, 35, 70, 0.16);
+}
+
+.um .um-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+  padding: 10px 10px 14px;
+  border-bottom: 1px solid #edf1f7;
+}
+
+.um .um-head-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.um .um-head-text strong {
+  overflow: hidden;
+  color: #18233c;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.um .um-head-text small {
+  overflow: hidden;
+  color: #69758a;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.um .um-role {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #e8f0ff;
+  color: #0754d6;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.um .um-role-admin {
+  background: #fff1e0;
+  color: #c25a00;
+}
+
+.um .um-menu .um-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: #263650;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+}
+
+.um .um-menu .um-item span {
+  width: 18px;
+  color: #69758a;
+  text-align: center;
+}
+
+.um .um-menu .um-item:hover {
+  background: #f1f5fd;
+  color: #0754d6;
+}
+
+.um .um-menu .um-signout {
+  margin-top: 6px;
+  border-top: 1px solid #edf1f7;
+  border-radius: 0 0 9px 9px;
+  color: #d23c3c;
+}
+
+.um .um-menu .um-signout:hover {
+  background: #fdf0f0;
+  color: #d23c3c;
+}
+
+.um-fade-enter-active,
+.um-fade-leave-active {
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+
+.um-fade-enter-from,
+.um-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+@media (max-width: 700px) {
+  .um .um-text {
+    display: none;
+  }
+
+  .um .um-trigger {
+    padding-right: 8px;
+  }
+}

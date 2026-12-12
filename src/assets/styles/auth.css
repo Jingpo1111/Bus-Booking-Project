@@ -285,6 +285,14 @@
    ERROR MESSAGE
 ================================ */
 
+.form-success {
+  color: #1b6b3a;
+  background: #ecf9f0;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
 .form-error {
   color: #c62828;
   background: #fff1f1;

@@ -1,10 +1,23 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { login } from '@/services/authService'
+import { useRoute, useRouter } from 'vue-router'
+import { useAuthStore } from '@/stores/authStore'
 import '@/assets/styles/auth.css'
 
 const router = useRouter()
+const route = useRoute()
+const auth = useAuthStore()
+
+// Set by RegisterView after a successful sign-up.
+const justRegistered = route.query.registered === '1'
+
+/** Where to go after sign-in: ?redirect=/my-bookings, only paths inside this app. */
+function redirectTarget() {
+  const target = route.query.redirect
+  return typeof target === 'string' && target.startsWith('/') && !target.startsWith('//')
+    ? target
+    : '/'
+}
 
 const email = ref('')
 const password = ref('')
@@ -23,17 +36,11 @@ async function handleLogin() {
   loading.value = true
 
   try {
-    const result = await login(email.value.trim(), password.value)
+    await auth.signIn(email.value.trim(), password.value)
 
-    if (!result.access_token) {
-      throw new Error('Invalid login response from server.')
-    }
-
-    sessionStorage.setItem('token', result.access_token)
-
-    // Both passenger and operator temporarily go Home.
-    // Change ADMIN redirect when dashboard is ready.
-    await router.push('/')
+    // Members and admins both go back where they came from (or Home).
+    // Change the ADMIN redirect when an admin dashboard exists.
+    await router.push(redirectTarget())
   } catch (err) {
     error.value = err instanceof Error ? err.message : 'Unable to sign in.'
   } finally {
@@ -140,6 +147,11 @@ async function handleLogin() {
               </button>
             </div>
           </div>
+
+          <!-- SUCCESS (after register) -->
+          <p v-if="justRegistered && !error" class="form-success" role="status">
+            Account created. Sign in with your new email and password.
+          </p>
 
           <!-- ERROR -->
           <p v-if="error" class="form-error" role="alert">

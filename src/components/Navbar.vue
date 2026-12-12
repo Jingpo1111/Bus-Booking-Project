@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import UserMenu from './UserMenu.vue'
 defineOptions({ name: 'AppNavbar' })
 defineProps<{ prefix: string; routesLabel?: string }>()
 </script>
@@ -9,6 +10,6 @@ defineProps<{ prefix: string; routesLabel?: string }>()
       <RouterLink to="/">Home</RouterLink><RouterLink to="/trips">{{ routesLabel || 'Routes' }}</RouterLink>
       <RouterLink to="/my-bookings">My Bookings</RouterLink><RouterLink to="/">Help</RouterLink>
     </nav>
-    <div :class="`${prefix}-account`"><RouterLink to="/login">Sign In</RouterLink><RouterLink to="/register" :class="`${prefix}-signup`">Sign Up</RouterLink></div>
+    <div :class="`${prefix}-account`"><UserMenu :prefix="prefix" /></div>
   </header>
 </template>
